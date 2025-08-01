@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detalle de Suscriptor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-3">
+
+  <%- include('partials/header') %>
+
+  <h2>Suscriptor encontrado</h2>
+  <ul class="list-group">
+    <li class="list-group-item"><strong>Nombre:</strong> <%= suscriptor.nombre %></li>
+    <li class="list-group-item"><strong>Email:</strong> <%= suscriptor.email %></li>
+    <li class="list-group-item"><strong>Fecha:</strong> <%= suscriptor.fecha_registro.toISOString().split('T')[0] %></li>
+    <li class="list-group-item">
+      <strong>Intereses:</strong><br>
+      <% suscriptor.Interes.forEach(i => { %>
+        <span class="badge bg-info text-dark"><%= i.descripcion %></span>
+      <% }) %>
+    </li>
+  </ul>
+
+  <a href="/suscriptores" class="btn btn-secondary mt-3">Volver a la lista</a>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
